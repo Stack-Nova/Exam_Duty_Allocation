@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Exam Duty Allocation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-uppercase">Faculties</h6>
+                        <h2 class="mb-0">{{ stats.total_faculties }}</h2>
+                    </div>
+                    <i class="bi bi-people fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-uppercase">Classrooms</h6>
+                        <h2 class="mb-0">{{ stats.total_classrooms }}</h2>
+                    </div>
+                    <i class="bi bi-building fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-uppercase">Exam Sessions</h6>
+                        <h2 class="mb-0">{{ stats.total_sessions }}</h2>
+                    </div>
+                    <i class="bi bi-calendar-event fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-uppercase">Allocations</h6>
+                        <h2 class="mb-0">{{ stats.total_allocations }}</h2>
+                    </div>
+                    <i class="bi bi-check-circle fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-lightning-charge"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('manage_faculties') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-person-plus"></i> Manage Faculties
+                    </a>
+                    <a href="{{ url_for('manage_classrooms') }}" class="btn btn-outline-success">
+                        <i class="bi bi-building-add"></i> Manage Classrooms
+                    </a>
+                    <a href="{{ url_for('manage_exam_sessions') }}" class="btn btn-outline-info">
+                        <i class="bi bi-calendar-plus"></i> Create Exam Session
+                    </a>
+                    <a href="{{ url_for('manage_leaves') }}" class="btn btn-outline-warning">
+                        <i class="bi bi-calendar-x"></i> Manage Leaves
+                    </a>
+                    <a href="{{ url_for('allocate_duties') }}" class="btn btn-primary">
+                        <i class="bi bi-gear"></i> Generate Allocations
+                    </a>
+                    {% if stats.total_allocations > 0 %}
+                    <a href="{{ url_for('view_allocations') }}" class="btn btn-success">
+                        <i class="bi bi-eye"></i> View Allocations
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('load_sample_data') }}" class="btn btn-outline-secondary" onclick="return confirm('Load sample classrooms and exam sessions? This will add sample data.');">
+                        <i class="bi bi-download"></i> Load Sample Data
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> System Information</h5>
+            </div>
+            <div class="card-body">
+                <h6>Allocation Rules:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-check-circle text-success"></i> Mid Sem: ≤20 → 1 faculty, >20 → 2 faculties</li>
+                    <li><i class="bi bi-check-circle text-success"></i> End Sem: ≤80 → 2 faculties, >80 → 3 faculties</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Gender: At least one female per class</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Designation Ratio: 1:2:2:2</li>
+                    <li><i class="bi bi-check-circle text-success"></i> Automatic leave handling</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

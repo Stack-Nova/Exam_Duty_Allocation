@@ -1,0 +1,28 @@
+Room Number,Capacity,Building
+CS-101,50,Computer Science
+CS-102,80,Computer Science
+CS-201,30,Computer Science
+CS-202,60,Computer Science
+CS-301,40,Computer Science
+CS-302,70,Computer Science
+AGRI-CR-101,24,Agriculture
+AGRI-CR-102,27,Agriculture
+AGRI-CR-103,28,Agriculture
+AGRI-CR-104,25,Agriculture
+AGRI-CR-201,18,Agriculture
+AGRI-CR-202,21,Agriculture
+AGRI-CR-203,24,Agriculture
+AGRI-CR-204,18,Agriculture
+ME-101,45,Mechanical Engineering
+ME-102,55,Mechanical Engineering
+ECE-101,35,Electronics
+ECE-102,40,Electronics
+CIVIL-101,50,Civil Engineering
+CIVIL-102,60,Civil Engineering
+PHARMACY-101,30,Pharmacy
+PHARMACY-102,35,Pharmacy
+SOM-101,40,School of Management
+SOM-102,50,School of Management
+LAW-101,25,Law
+LAW-102,30,Law
+

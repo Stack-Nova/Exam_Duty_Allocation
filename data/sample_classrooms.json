@@ -1,0 +1,132 @@
+[
+  {
+    "room_number": "CS-101",
+    "capacity": 50,
+    "building": "Computer Science"
+  },
+  {
+    "room_number": "CS-102",
+    "capacity": 80,
+    "building": "Computer Science"
+  },
+  {
+    "room_number": "CS-201",
+    "capacity": 30,
+    "building": "Computer Science"
+  },
+  {
+    "room_number": "CS-202",
+    "capacity": 60,
+    "building": "Computer Science"
+  },
+  {
+    "room_number": "CS-301",
+    "capacity": 40,
+    "building": "Computer Science"
+  },
+  {
+    "room_number": "CS-302",
+    "capacity": 70,
+    "building": "Computer Science"
+  },
+  {
+    "room_number": "AGRI-CR-101",
+    "capacity": 24,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "AGRI-CR-102",
+    "capacity": 27,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "AGRI-CR-103",
+    "capacity": 28,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "AGRI-CR-104",
+    "capacity": 25,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "AGRI-CR-201",
+    "capacity": 18,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "AGRI-CR-202",
+    "capacity": 21,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "AGRI-CR-203",
+    "capacity": 24,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "AGRI-CR-204",
+    "capacity": 18,
+    "building": "Agriculture"
+  },
+  {
+    "room_number": "ME-101",
+    "capacity": 45,
+    "building": "Mechanical Engineering"
+  },
+  {
+    "room_number": "ME-102",
+    "capacity": 55,
+    "building": "Mechanical Engineering"
+  },
+  {
+    "room_number": "ECE-101",
+    "capacity": 35,
+    "building": "Electronics"
+  },
+  {
+    "room_number": "ECE-102",
+    "capacity": 40,
+    "building": "Electronics"
+  },
+  {
+    "room_number": "CIVIL-101",
+    "capacity": 50,
+    "building": "Civil Engineering"
+  },
+  {
+    "room_number": "CIVIL-102",
+    "capacity": 60,
+    "building": "Civil Engineering"
+  },
+  {
+    "room_number": "PHARMACY-101",
+    "capacity": 30,
+    "building": "Pharmacy"
+  },
+  {
+    "room_number": "PHARMACY-102",
+    "capacity": 35,
+    "building": "Pharmacy"
+  },
+  {
+    "room_number": "SOM-101",
+    "capacity": 40,
+    "building": "School of Management"
+  },
+  {
+    "room_number": "SOM-102",
+    "capacity": 50,
+    "building": "School of Management"
+  },
+  {
+    "room_number": "LAW-101",
+    "capacity": 25,
+    "building": "Law"
+  },
+  {
+    "room_number": "LAW-102",
+    "capacity": 30,
+    "building": "Law"
+  }
+]

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Allocations - Exam Duty Allocation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="bi bi-gear"></i> Generate Allocations</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-cpu"></i> Allocation Engine</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-info-circle"></i> System Status</h6>
+                    <ul class="mb-0">
+                        <li>Faculties: <strong>{{ faculties_count }}</strong></li>
+                        <li>Exam Sessions: <strong>{{ sessions_count }}</strong></li>
+                    </ul>
+                </div>
+                
+                {% if faculties_count == 0 %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i> Please add faculty members first.
+                    <a href="{{ url_for('manage_faculties') }}" class="alert-link">Go to Faculties</a>
+                </div>
+                {% elif sessions_count == 0 %}
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i> Please create exam sessions first.
+                    <a href="{{ url_for('manage_exam_sessions') }}" class="alert-link">Go to Exam Sessions</a>
+                </div>
+                {% else %}
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle"></i> System ready for allocation generation.
+                </div>
+                
+                <form method="POST" onsubmit="return confirm('Generate allocations? This may take a moment.');">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-play-circle"></i> Generate Allocations
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Allocation Rules</h5>
+            </div>
+            <div class="card-body">
+                <h6>Exam Type & Class Strength:</h6>
+                <ul>
+                    <li><strong>Mid Sem:</strong> ≤20 → 1 faculty, >20 → 2 faculties</li>
+                    <li><strong>End Sem:</strong> ≤80 → 2 faculties, >80 → 3 faculties</li>
+                </ul>
+                
+                <h6>Gender Priority:</h6>
+                <ul>
+                    <li>At least one female faculty per class (if available)</li>
+                </ul>
+                
+                <h6>Designation Ratio:</h6>
+                <ul>
+                    <li>Professor : Assoc. Prof : Assist. Prof : Research Scholar = 1:2:2:2</li>
+                </ul>
+                
+                <h6>Other Features:</h6>
+                <ul>
+                    <li>Automatic leave handling</li>
+                    <li>Randomized fair distribution</li>
+                    <li>Load balancing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Tips</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Ensure all faculty members are added before generating</li>
+                    <li>Add all leave requests to avoid conflicts</li>
+                    <li>Create exam sessions with proper classroom assignments</li>
+                    <li>Review allocations after generation</li>
+                    <li>Export to PDF or Excel for distribution</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

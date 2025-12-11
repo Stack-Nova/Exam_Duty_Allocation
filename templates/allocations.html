@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}View Allocations - Exam Duty Allocation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="bi bi-list-check"></i> Allocations</h1>
+            <div>
+                <div class="btn-group" role="group">
+                    <a href="{{ url_for('export_pdf') }}" class="btn btn-danger">
+                        <i class="bi bi-file-pdf"></i> Export PDF
+                    </a>
+                    <a href="{{ url_for('export_excel') }}" class="btn btn-success">
+                        <i class="bi bi-file-excel"></i> Export Excel
+                    </a>
+                </div>
+                <div class="btn-group ms-2" role="group">
+                    <button type="button" class="btn btn-info dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="bi bi-table"></i> Faculty Matrix
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('export_faculty_matrix_pdf') }}">
+                            <i class="bi bi-file-pdf"></i> Export as PDF
+                        </a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('export_faculty_matrix_excel') }}">
+                            <i class="bi bi-file-excel"></i> Export as Excel
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                {% set successful = [] %}
+                {% for alloc in allocations %}
+                    {% if alloc.status == 'success' %}
+                        {% set _ = successful.append(1) %}
+                    {% endif %}
+                {% endfor %}
+                {% set successful_count = successful|length %}
+                {% set failed = allocations|length - successful_count %}
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h4>{{ allocations|length }}</h4>
+                        <p class="text-muted mb-0">Total Allocations</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4 class="text-success">{{ successful_count }}</h4>
+                        <p class="text-muted mb-0">Successful</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4 class="text-danger">{{ failed }}</h4>
+                        <p class="text-muted mb-0">Failed</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h4>{{ ((successful_count / allocations|length * 100)|round(1)) if allocations|length > 0 else 0 }}%</h4>
+                        <p class="text-muted mb-0">Success Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-table"></i> Allocation Details</h5>
+            </div>
+            <div class="card-body">
+                {% set dates = [] %}
+                {% for alloc in allocations %}
+                    {% if alloc.exam_date not in dates %}
+                        {% set _ = dates.append(alloc.exam_date) %}
+                    {% endif %}
+                {% endfor %}
+                {% set dates = dates|sort %}
+                
+                {% for exam_date in dates %}
+                    <div class="mb-4">
+                        <h4 class="border-bottom pb-2">
+                            <i class="bi bi-calendar3"></i> {{ exam_date }}
+                        </h4>
+                        
+                        {% set shifts = [] %}
+                        {% for alloc in allocations %}
+                            {% if alloc.exam_date == exam_date and alloc.shift_number not in shifts %}
+                                {% set _ = shifts.append(alloc.shift_number) %}
+                            {% endif %}
+                        {% endfor %}
+                        {% set shifts = shifts|sort %}
+                        
+                        {% for shift_num in shifts %}
+                            <div class="mb-3">
+                                <h5 class="text-primary">
+                                    <i class="bi bi-clock"></i> Shift {{ shift_num }}
+                                </h5>
+                                
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Room</th>
+                                                <th>Course</th>
+                                                <th>Strength</th>
+                                                <th>Exam Type</th>
+                                                <th>Allocated Faculty</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for allocation in allocations %}
+                                                {% if allocation.exam_date == exam_date and allocation.shift_number == shift_num %}
+                                            <tr class="{% if allocation.status == 'success' %}table-success{% elif allocation.status == 'failed' %}table-danger{% endif %}">
+                                                <td><strong>{{ allocation.room_number }}</strong></td>
+                                                <td>{{ allocation.course }}</td>
+                                                <td>{{ allocation.class_strength }}</td>
+                                                <td>
+                                                    <span class="badge bg-info">{{ allocation.exam_type }}</span>
+                                                </td>
+                                                <td>
+                                                    {% if allocation.status == 'success' %}
+                                                        {% for faculty in allocation.allocated_faculties %}
+                                                            <div>
+                                                                <strong>{{ faculty.name }}</strong>
+                                                                <small class="text-muted">({{ faculty.faculty_id }})</small>
+                                                                <br>
+                                                                <small>{{ faculty.designation }} - {{ faculty.gender }}</small>
+                                                            </div>
+                                                            {% if not loop.last %}<hr class="my-1">{% endif %}
+                                                        {% endfor %}
+                                                    {% else %}
+                                                        <span class="text-danger">
+                                                            <i class="bi bi-exclamation-triangle"></i> 
+                                                            {{ allocation.error or 'Allocation failed' }}
+                                                        </span>
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if allocation.status == 'success' %}
+                                                        <span class="badge bg-success">
+                                                            <i class="bi bi-check-circle"></i> Success
+                                                        </span>
+                                                    {% else %}
+                                                        <span class="badge bg-danger">
+                                                            <i class="bi bi-x-circle"></i> Failed
+                                                        </span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

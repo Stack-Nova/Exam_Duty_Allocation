@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Exam Sessions - Exam Duty Allocation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="bi bi-calendar-event"></i> Manage Exam Sessions</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar-plus"></i> Create Exam Session</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="sessionForm">
+                    <input type="hidden" name="action" value="add">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Exam Date *</label>
+                            <input type="date" class="form-control" name="exam_date" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Shift Number *</label>
+                            <select class="form-select" name="shift_number" required>
+                                <option value="1">Shift 1 (9:30 AM - 11:00 AM)</option>
+                                <option value="2">Shift 2 (11:30 AM - 1:00 PM)</option>
+                                <option value="3">Shift 3 (1:30 PM - 3:00 PM)</option>
+                                <option value="4">Shift 4 (3:30 PM - 5:00 PM)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Shift Time</label>
+                            <input type="text" class="form-control" name="shift_time" placeholder="e.g., 9:30 AM - 11:00 AM">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Exam Type *</label>
+                            <select class="form-select" name="exam_type" required>
+                                <option value="Mid Sem">Mid Semester</option>
+                                <option value="End Sem">End Semester</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Classrooms for this Session</label>
+                        <div id="classroomList">
+                            <div class="row mb-2">
+                                <div class="col-md-4">
+                                    <select class="form-select classroom-room" required>
+                                        <option value="">Select Room...</option>
+                                        {% for classroom in classrooms %}
+                                        <option value="{{ classroom.room_number }}">{{ classroom.room_number }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control classroom-course" placeholder="Course Name" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="number" class="form-control classroom-strength" placeholder="Strength" min="1" required>
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="button" class="btn btn-danger btn-sm remove-classroom">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="addClassroom">
+                            <i class="bi bi-plus"></i> Add Classroom
+                        </button>
+                    </div>
+                    <input type="hidden" name="classrooms" id="classroomsJson">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Create Session
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-arrow-up"></i> Import Exam Sessions</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="import">
+                    <div class="mb-3">
+                        <label class="form-label">Import File (CSV or JSON)</label>
+                        <input type="file" class="form-control" name="file" accept=".csv,.json" required>
+                        <small class="form-text text-muted">
+                            <strong>CSV Format:</strong> Exam Date, Shift Number, Shift Time, Exam Type, Classrooms<br>
+                            <strong>JSON Format:</strong> Array of session objects (see sample_exam_sessions.json)
+                        </small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-upload"></i> Import File
+                    </button>
+                </form>
+                <hr>
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <strong>CSV Example:</strong><br>
+                        Exam Date,Shift Number,Shift Time,Exam Type,Classrooms<br>
+                        2025-12-15,1,9:30 AM - 11:00 AM,End Sem,CS-101:Data Structures:45|CS-102:Algorithms:75
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Exam Sessions ({{ sessions|length }})</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Shift</th>
+                                <th>Exam Type</th>
+                                <th>Classrooms</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for session in sessions %}
+                            <tr>
+                                <td>{{ session.exam_date }}</td>
+                                <td>Shift {{ session.shift_number }}</td>
+                                <td>{{ session.exam_type }}</td>
+                                <td>{{ session.classrooms|length }} classrooms</td>
+                                <td>
+                                    <form method="POST" style="display:inline;" onsubmit="return confirm('Delete this session?');">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="session_id" value="{{ session.session_id }}">
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No exam sessions created yet</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('addClassroom').addEventListener('click', function() {
+    const list = document.getElementById('classroomList');
+    const newRow = document.createElement('div');
+    newRow.className = 'row mb-2';
+    newRow.innerHTML = `
+        <div class="col-md-4">
+            <select class="form-select classroom-room" required>
+                <option value="">Select Room...</option>
+                {% for classroom in classrooms %}
+                <option value="{{ classroom.room_number }}">{{ classroom.room_number }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control classroom-course" placeholder="Course Name" required>
+        </div>
+        <div class="col-md-3">
+            <input type="number" class="form-control classroom-strength" placeholder="Strength" min="1" required>
+        </div>
+        <div class="col-md-1">
+            <button type="button" class="btn btn-danger btn-sm remove-classroom">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+    `;
+    list.appendChild(newRow);
+    
+    newRow.querySelector('.remove-classroom').addEventListener('click', function() {
+        newRow.remove();
+        updateClassroomsJson();
+    });
+});
+
+document.getElementById('classroomList').addEventListener('click', function(e) {
+    if (e.target.classList.contains('remove-classroom') || e.target.closest('.remove-classroom')) {
+        const btn = e.target.closest('.remove-classroom') || e.target;
+        btn.closest('.row').remove();
+        updateClassroomsJson();
+    }
+});
+
+document.getElementById('classroomList').addEventListener('input', updateClassroomsJson);
+
+function updateClassroomsJson() {
+    const classrooms = [];
+    document.querySelectorAll('#classroomList .row').forEach(row => {
+        const room = row.querySelector('.classroom-room').value;
+        const course = row.querySelector('.classroom-course').value;
+        const strength = row.querySelector('.classroom-strength').value;
+        if (room && course && strength) {
+            classrooms.push({
+                room_number: room,
+                course: course,
+                strength: parseInt(strength)
+            });
+        }
+    });
+    document.getElementById('classroomsJson').value = JSON.stringify(classrooms);
+}
+
+document.getElementById('sessionForm').addEventListener('submit', function(e) {
+    updateClassroomsJson();
+    const classrooms = JSON.parse(document.getElementById('classroomsJson').value);
+    if (classrooms.length === 0) {
+        e.preventDefault();
+        alert('Please add at least one classroom to the session');
+        return false;
+    }
+});
+</script>
+{% endblock %}
+

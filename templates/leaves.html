@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Leaves - Exam Duty Allocation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="bi bi-calendar-x"></i> Manage Leaves</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar-plus"></i> Add Leave Request</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="action" value="add">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Faculty *</label>
+                            <select class="form-select" name="faculty_id" required>
+                                <option value="">Select Faculty...</option>
+                                {% for faculty in faculties %}
+                                <option value="{{ faculty.faculty_id }}">{{ faculty.name }} ({{ faculty.faculty_id }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Start Date *</label>
+                            <input type="date" class="form-control" name="leave_date" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">End Date *</label>
+                            <input type="date" class="form-control" name="end_date" required>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Leave Type *</label>
+                            <select class="form-select" name="is_full_day" id="leaveType" required>
+                                <option value="true">Full Day</option>
+                                <option value="false">Specific Shift</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-3" id="shiftSelect" style="display:none;">
+                            <label class="form-label">Shift Number</label>
+                            <select class="form-select" name="shift_number">
+                                <option value="">All Shifts</option>
+                                <option value="1">Shift 1</option>
+                                <option value="2">Shift 2</option>
+                                <option value="3">Shift 3</option>
+                                <option value="4">Shift 4</option>
+                            </select>
+                        </div>
+                        <div class="col-md-9 mb-3">
+                            <label class="form-label">Reason</label>
+                            <input type="text" class="form-control" name="reason" placeholder="Optional reason">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-check-circle"></i> Add Leave
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Leave Requests ({{ leaves|length }})</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Faculty</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Type</th>
+                                <th>Shift</th>
+                                <th>Reason</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for leave in leaves %}
+                            <tr>
+                                <td>{{ leave.faculty_id }}</td>
+                                <td>{{ leave.start_date }}</td>
+                                <td>{{ leave.end_date }}</td>
+                                <td>
+                                    {% if leave.is_full_day %}
+                                    <span class="badge bg-danger">Full Day</span>
+                                    {% else %}
+                                    <span class="badge bg-warning">Partial</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if leave.shift_number %}
+                                    Shift {{ leave.shift_number }}
+                                    {% else %}
+                                    -
+                                    {% endif %}
+                                </td>
+                                <td>{{ leave.reason or '-' }}</td>
+                                <td>
+                                    <form method="POST" style="display:inline;" onsubmit="return confirm('Delete this leave request?');">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="leave_id" value="{{ leave.leave_id }}">
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">No leave requests</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('leaveType').addEventListener('change', function() {
+    const shiftSelect = document.getElementById('shiftSelect');
+    if (this.value === 'false') {
+        shiftSelect.style.display = 'block';
+    } else {
+        shiftSelect.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}
+

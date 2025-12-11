@@ -1,0 +1,587 @@
+[
+  {
+    "exam_date": "2025-12-15",
+    "shift_number": 1,
+    "shift_time": "9:30 AM - 11:00 AM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-101",
+        "course": "Data Structures",
+        "strength": 45
+      },
+      {
+        "room_number": "CS-102",
+        "course": "Algorithms",
+        "strength": 75
+      },
+      {
+        "room_number": "CS-201",
+        "course": "Database Systems",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-101",
+        "course": "B TECH - I",
+        "strength": 24
+      },
+      {
+        "room_number": "AGRI-CR-102",
+        "course": "B TECH - I",
+        "strength": 27
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-15",
+    "shift_number": 2,
+    "shift_time": "11:30 AM - 1:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-202",
+        "course": "Operating Systems",
+        "strength": 55
+      },
+      {
+        "room_number": "CS-301",
+        "course": "Computer Networks",
+        "strength": 38
+      },
+      {
+        "room_number": "ME-101",
+        "course": "Thermodynamics",
+        "strength": 42
+      },
+      {
+        "room_number": "ECE-101",
+        "course": "Digital Electronics",
+        "strength": 32
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-15",
+    "shift_number": 3,
+    "shift_time": "1:30 PM - 3:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-302",
+        "course": "Software Engineering",
+        "strength": 65
+      },
+      {
+        "room_number": "ME-102",
+        "course": "Machine Design",
+        "strength": 52
+      },
+      {
+        "room_number": "CIVIL-101",
+        "course": "Structural Analysis",
+        "strength": 48
+      },
+      {
+        "room_number": "PHARMACY-101",
+        "course": "Pharmaceutical Chemistry",
+        "strength": 28
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-15",
+    "shift_number": 4,
+    "shift_time": "3:30 PM - 5:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "AGRI-CR-103",
+        "course": "B TECH - VII",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-104",
+        "course": "B TECH - VII",
+        "strength": 25
+      },
+      {
+        "room_number": "SOM-101",
+        "course": "Business Management",
+        "strength": 38
+      },
+      {
+        "room_number": "LAW-101",
+        "course": "Constitutional Law",
+        "strength": 23
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-16",
+    "shift_number": 1,
+    "shift_time": "9:30 AM - 11:00 AM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-101",
+        "course": "Data Structures",
+        "strength": 45
+      },
+      {
+        "room_number": "CS-102",
+        "course": "Algorithms",
+        "strength": 75
+      },
+      {
+        "room_number": "CS-201",
+        "course": "Database Systems",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-101",
+        "course": "B TECH - I",
+        "strength": 24
+      },
+      {
+        "room_number": "AGRI-CR-102",
+        "course": "B TECH - I",
+        "strength": 27
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-16",
+    "shift_number": 2,
+    "shift_time": "11:30 AM - 1:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-202",
+        "course": "Operating Systems",
+        "strength": 55
+      },
+      {
+        "room_number": "CS-301",
+        "course": "Computer Networks",
+        "strength": 38
+      },
+      {
+        "room_number": "ME-101",
+        "course": "Thermodynamics",
+        "strength": 42
+      },
+      {
+        "room_number": "ECE-101",
+        "course": "Digital Electronics",
+        "strength": 32
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-16",
+    "shift_number": 3,
+    "shift_time": "1:30 PM - 3:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-302",
+        "course": "Software Engineering",
+        "strength": 65
+      },
+      {
+        "room_number": "ME-102",
+        "course": "Machine Design",
+        "strength": 52
+      },
+      {
+        "room_number": "CIVIL-101",
+        "course": "Structural Analysis",
+        "strength": 48
+      },
+      {
+        "room_number": "PHARMACY-101",
+        "course": "Pharmaceutical Chemistry",
+        "strength": 28
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-16",
+    "shift_number": 4,
+    "shift_time": "3:30 PM - 5:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "AGRI-CR-103",
+        "course": "B TECH - VII",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-104",
+        "course": "B TECH - VII",
+        "strength": 25
+      },
+      {
+        "room_number": "SOM-101",
+        "course": "Business Management",
+        "strength": 38
+      },
+      {
+        "room_number": "LAW-101",
+        "course": "Constitutional Law",
+        "strength": 23
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-17",
+    "shift_number": 1,
+    "shift_time": "9:30 AM - 11:00 AM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-101",
+        "course": "Data Structures",
+        "strength": 45
+      },
+      {
+        "room_number": "CS-102",
+        "course": "Algorithms",
+        "strength": 75
+      },
+      {
+        "room_number": "CS-201",
+        "course": "Database Systems",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-101",
+        "course": "B TECH - I",
+        "strength": 24
+      },
+      {
+        "room_number": "AGRI-CR-102",
+        "course": "B TECH - I",
+        "strength": 27
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-17",
+    "shift_number": 2,
+    "shift_time": "11:30 AM - 1:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-202",
+        "course": "Operating Systems",
+        "strength": 55
+      },
+      {
+        "room_number": "CS-301",
+        "course": "Computer Networks",
+        "strength": 38
+      },
+      {
+        "room_number": "ME-101",
+        "course": "Thermodynamics",
+        "strength": 42
+      },
+      {
+        "room_number": "ECE-101",
+        "course": "Digital Electronics",
+        "strength": 32
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-17",
+    "shift_number": 3,
+    "shift_time": "1:30 PM - 3:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-302",
+        "course": "Software Engineering",
+        "strength": 65
+      },
+      {
+        "room_number": "ME-102",
+        "course": "Machine Design",
+        "strength": 52
+      },
+      {
+        "room_number": "CIVIL-101",
+        "course": "Structural Analysis",
+        "strength": 48
+      },
+      {
+        "room_number": "PHARMACY-101",
+        "course": "Pharmaceutical Chemistry",
+        "strength": 28
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-17",
+    "shift_number": 4,
+    "shift_time": "3:30 PM - 5:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "AGRI-CR-103",
+        "course": "B TECH - VII",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-104",
+        "course": "B TECH - VII",
+        "strength": 25
+      },
+      {
+        "room_number": "SOM-101",
+        "course": "Business Management",
+        "strength": 38
+      },
+      {
+        "room_number": "LAW-101",
+        "course": "Constitutional Law",
+        "strength": 23
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-18",
+    "shift_number": 1,
+    "shift_time": "9:30 AM - 11:00 AM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-101",
+        "course": "Data Structures",
+        "strength": 45
+      },
+      {
+        "room_number": "CS-102",
+        "course": "Algorithms",
+        "strength": 75
+      },
+      {
+        "room_number": "CS-201",
+        "course": "Database Systems",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-101",
+        "course": "B TECH - I",
+        "strength": 24
+      },
+      {
+        "room_number": "AGRI-CR-102",
+        "course": "B TECH - I",
+        "strength": 27
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-18",
+    "shift_number": 2,
+    "shift_time": "11:30 AM - 1:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-202",
+        "course": "Operating Systems",
+        "strength": 55
+      },
+      {
+        "room_number": "CS-301",
+        "course": "Computer Networks",
+        "strength": 38
+      },
+      {
+        "room_number": "ME-101",
+        "course": "Thermodynamics",
+        "strength": 42
+      },
+      {
+        "room_number": "ECE-101",
+        "course": "Digital Electronics",
+        "strength": 32
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-18",
+    "shift_number": 3,
+    "shift_time": "1:30 PM - 3:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-302",
+        "course": "Software Engineering",
+        "strength": 65
+      },
+      {
+        "room_number": "ME-102",
+        "course": "Machine Design",
+        "strength": 52
+      },
+      {
+        "room_number": "CIVIL-101",
+        "course": "Structural Analysis",
+        "strength": 48
+      },
+      {
+        "room_number": "PHARMACY-101",
+        "course": "Pharmaceutical Chemistry",
+        "strength": 28
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-18",
+    "shift_number": 4,
+    "shift_time": "3:30 PM - 5:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "AGRI-CR-103",
+        "course": "B TECH - VII",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-104",
+        "course": "B TECH - VII",
+        "strength": 25
+      },
+      {
+        "room_number": "SOM-101",
+        "course": "Business Management",
+        "strength": 38
+      },
+      {
+        "room_number": "LAW-101",
+        "course": "Constitutional Law",
+        "strength": 23
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-19",
+    "shift_number": 1,
+    "shift_time": "9:30 AM - 11:00 AM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-101",
+        "course": "Data Structures",
+        "strength": 45
+      },
+      {
+        "room_number": "CS-102",
+        "course": "Algorithms",
+        "strength": 75
+      },
+      {
+        "room_number": "CS-201",
+        "course": "Database Systems",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-101",
+        "course": "B TECH - I",
+        "strength": 24
+      },
+      {
+        "room_number": "AGRI-CR-102",
+        "course": "B TECH - I",
+        "strength": 27
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-19",
+    "shift_number": 2,
+    "shift_time": "11:30 AM - 1:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-202",
+        "course": "Operating Systems",
+        "strength": 55
+      },
+      {
+        "room_number": "CS-301",
+        "course": "Computer Networks",
+        "strength": 38
+      },
+      {
+        "room_number": "ME-101",
+        "course": "Thermodynamics",
+        "strength": 42
+      },
+      {
+        "room_number": "ECE-101",
+        "course": "Digital Electronics",
+        "strength": 32
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-19",
+    "shift_number": 3,
+    "shift_time": "1:30 PM - 3:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "CS-302",
+        "course": "Software Engineering",
+        "strength": 65
+      },
+      {
+        "room_number": "ME-102",
+        "course": "Machine Design",
+        "strength": 52
+      },
+      {
+        "room_number": "CIVIL-101",
+        "course": "Structural Analysis",
+        "strength": 48
+      },
+      {
+        "room_number": "PHARMACY-101",
+        "course": "Pharmaceutical Chemistry",
+        "strength": 28
+      }
+    ]
+  },
+  {
+    "exam_date": "2025-12-19",
+    "shift_number": 4,
+    "shift_time": "3:30 PM - 5:00 PM",
+    "exam_type": "End Sem",
+    "classrooms": [
+      {
+        "room_number": "AGRI-CR-103",
+        "course": "B TECH - VII",
+        "strength": 28
+      },
+      {
+        "room_number": "AGRI-CR-104",
+        "course": "B TECH - VII",
+        "strength": 25
+      },
+      {
+        "room_number": "SOM-101",
+        "course": "Business Management",
+        "strength": 38
+      },
+      {
+        "room_number": "LAW-101",
+        "course": "Constitutional Law",
+        "strength": 23
+      }
+    ]
+  }
+]
